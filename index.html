@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=landscape">
+    <meta name="screen-orientation" content="landscape">
+    <title>球球大作战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 竖屏提示 -->
+    <div id="orientation-tip" style="display: none;">
+        <div class="orientation-content">
+            <div class="rotate-icon">📱</div>
+            <p>请横屏游玩</p>
+            <p>请将手机旋转90度</p>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- 设置按钮 -->
+        <div id="settings-btn" style="display: none;">⚙️</div>
+        
+        <!-- 设置面板 -->
+        <div id="settings-panel" style="display: none;">
+            <div class="settings-content">
+                <h3>游戏设置</h3>
+                <div class="setting-item">
+                    <label>操控方式：</label>
+                    <div class="control-options">
+                        <button class="control-option active" data-control="auto">
+                            <span class="option-title">自动</span>
+                            <span class="option-desc">根据设备自动选择</span>
+                        </button>
+                        <button class="control-option" data-control="mouse">
+                            <span class="option-title">鼠标/触摸</span>
+                            <span class="option-desc">点击屏幕移动</span>
+                        </button>
+                        <button class="control-option" data-control="joystick">
+                            <span class="option-title">虚拟摇杆</span>
+                            <span class="option-desc">左下角摇杆控制</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="close-settings">关闭</button>
+            </div>
+        </div>
+        
+        <div id="start-screen">
+            <h1>球球大作战</h1>
+            <div class="input-group">
+                <label for="nickname">昵称：</label>
+                <input type="text" id="nickname" placeholder="输入昵称" maxlength="10" value="Player">
+            </div>
+            <div class="input-group">
+                <label for="color">颜色：</label>
+                <input type="color" id="color" value="#33ccff">
+            </div>
+            <button id="start-btn">开始游戏</button>
+        </div>
+
+        <div id="game-ui" style="display: none;">
+            <div id="score-display">
+                <span>质量：<span id="score">10</span></span>
+            </div>
+            <div id="leaderboard">
+                <h3>排行榜</h3>
+                <ol id="leaderboard-list"></ol>
+            </div>
+            <div id="controls-hint">
+                <p id="control-hint-text">🖱️ 鼠标/摇杆控制方向</p>
+                <p>空格键/分裂按钮分裂 (质量≥35)</p>
+            </div>
+        </div>
+
+        <div id="game-over-screen" style="display: none;">
+            <h1>游戏结束</h1>
+            <p>最终质量：<span id="final-score">10</span></p>
+            <button id="respawn-btn">立即复活</button>
+        </div>
+        
+        <!-- 手机端虚拟摇杆 -->
+        <div id="mobile-controls" style="display: none;">
+            <div id="joystick-zone">
+                <div id="joystick-base"></div>
+                <div id="joystick-stick"></div>
+            </div>
+            <div id="split-btn">分裂</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="game-multiplayer.js"></script>
+</body>
+</html>
